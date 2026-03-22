@@ -1,0 +1,11 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="OpenMRS Suite">
+    <test name="All Tests">
+        <classes>
+            <class name="tests.LoginTest"/>
+            <class name="tests.PatientTest"/>
+            <class name="tests.AppointmentTest"/>
+            <class name="tests.VitalsTest"/>
+        </classes>
+    </test>
+</suite>

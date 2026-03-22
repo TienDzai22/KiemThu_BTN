@@ -4,16 +4,20 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 
 public class HomePage {
-    private WebDriver driver;
-    private By formAuthenticationLink = By.linkText("Form Authentication");
+
+    WebDriver driver;
 
     public HomePage(WebDriver driver) {
         this.driver = driver;
-        this.driver.get("https://the-internet.herokuapp.com/");
     }
 
-    public LoginPage clickFormAuthentication() {
-        driver.findElement(formAuthenticationLink).click();
-        return new LoginPage(driver);
+    By logoutBtn = By.linkText("Logout");
+
+    public void logout() {
+        driver.findElement(logoutBtn).click();
+    }
+
+    public boolean isLoggedIn() {
+        return driver.getCurrentUrl().contains("home");
     }
 }
